@@ -1,18 +1,21 @@
-# Scalable Friend Recommendation using Node2Vec and Annoy
+# Performance Comparison of Brute-Force and ANN-Based Friend Recommendation on Social Graphs
 
-![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)
+This repository contains the code and experiments for the paper "Performance Comparison of Brute-Force and ANN-Based Friend Recommendation on Social Graphs".
 
-A scalable friend recommendation system using Node2Vec embeddings and Annoy, demonstrating a >450,000x speedup over a traditional MLP-based link prediction approach. This repository contains the code and experiments for the paper "Friend Recommendation using Graph Embeddings for Social Media."
+## Abstract
+This work empirically compares two architectural approaches for friend recommendation: a brute-force Multilayer Perceptron (MLP) and an optimized retrieval system using an Approximate Nearest Neighbor (ANN) index. Results show that the ANN-based method offers a speedup of several orders of magnitude (0.0003s vs 266s) while maintaining competitive accuracy (97.9%).
 
-## About The Project
+## Authors
+- **Vaishnav Mankar** (vaishnav.mankar04@gmail.com)
+- **Omkar Mutyalwar** (omkar.mutyalwar5@gmail.com)
+- *Pune Institute of Computer Technology, Pune, India*
 
-Friend recommendation is a critical but computationally expensive task in large-scale social networks. This project explores and compares two methods for link prediction:
+## Setup & Usage
+1. Install dependencies:
+   ```bash
+   pip install pandas networkx numpy matplotlib node2vec annoy scikit-learn tensorflow
+   ```
+2. Run the Jupyter Notebook `stcf_finalnb_draft.ipynb` to reproduce the experiments.
 
-1.  **A Brute-Force Supervised Method:** Uses Node2Vec embeddings with a Multilayer Perceptron (MLP) to predict the probability of a link between every non-connected pair of users. While accurate, this method is too slow for real-time applications.
-2.  **An Optimized ANN-Based Method:** Uses the same Node2Vec embeddings but leverages **Annoy (Approximate Nearest Neighbors Oh Yeah)** to build an index for ultra-fast similarity search. This method serves as a highly efficient proxy for the supervised model.
-
-The key finding is a **>450,000x performance improvement** with the Annoy-based approach, making it suitable for real-time recommendation systems.
-## How to Cite
-
-If you use this work in your research, please cite the following paper:
-[V Mankar](https://github.com/myselfmankar)
+## License
+Licensed under the Apache License, Version 2.0. See [LICENSE](LICENSE) for details.
